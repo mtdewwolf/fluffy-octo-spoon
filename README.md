@@ -1,141 +1,180 @@
-# 🚀 Welcome to Z.ai Code Scaffold
+# Watch Party Platform
 
-A modern, production-ready web application scaffold powered by cutting-edge technologies, designed to accelerate your development with [Z.ai](https://chat.z.ai)'s AI-powered coding assistance.
+A real-time synchronized video watching platform where users can watch shows or movies together while chatting.
 
-## ✨ Technology Stack
+## Features
 
-This scaffold provides a robust foundation built with:
+### 🎬 **Synchronized Video Playback**
+- Real-time video synchronization across all users in a room
+- Play/pause controls that sync instantly
+- Seek/scrub functionality that updates for everyone
+- Time progress tracking
+- Support for both regular video files and YouTube videos
 
-### 🎯 Core Framework
-- **⚡ Next.js 15** - The React framework for production with App Router
-- **📘 TypeScript 5** - Type-safe JavaScript for better developer experience
-- **🎨 Tailwind CSS 4** - Utility-first CSS framework for rapid UI development
+### 📚 **Media Library**
+- Built-in library with sample movies and shows
+- Search functionality to find content quickly
+- Rich metadata display (title, description, thumbnail, category, year, rating)
+- Multiple video sources supported
+- Organized by categories (Animation, Sci-Fi, Documentary, etc.)
 
-### 🧩 UI Components & Styling
-- **🧩 shadcn/ui** - High-quality, accessible components built on Radix UI
-- **🎯 Lucide React** - Beautiful & consistent icon library
-- **🌈 Framer Motion** - Production-ready motion library for React
-- **🎨 Next Themes** - Perfect dark mode in 2 lines of code
+### 🎥 **YouTube Integration**
+- Add any YouTube video by URL
+- Automatic thumbnail extraction
+- Full YouTube player controls
+- Synchronized playback for YouTube videos
+- Support for all YouTube URL formats
 
-### 📋 Forms & Validation
-- **🎣 React Hook Form** - Performant forms with easy validation
-- **✅ Zod** - TypeScript-first schema validation
+### 💬 **Real-time Chat**
+- Instant text messaging while watching
+- User identification with timestamps
+- Persistent chat history within a session
+- Auto-scrolling chat interface
 
-### 🔄 State Management & Data Fetching
-- **🐻 Zustand** - Simple, scalable state management
-- **🔄 TanStack Query** - Powerful data synchronization for React
-- **🌐 Axios** - Promise-based HTTP client
+### 👥 **Multi-User Support**
+- Room-based system for multiple watch parties
+- Live participant list showing who's watching
+- User presence indicators
+- Automatic cleanup when users leave
 
-### 🗄️ Database & Backend
-- **🗄️ Prisma** - Next-generation Node.js and TypeScript ORM
-- **🔐 NextAuth.js** - Complete open-source authentication solution
+### 🎨 **Modern UI/UX**
+- Responsive design for all devices
+- Clean, intuitive interface using shadcn/ui components
+- Dark/light theme support
+- Mobile-friendly layout
 
-### 🎨 Advanced UI Features
-- **📊 TanStack Table** - Headless UI for building tables and datagrids
-- **🖱️ DND Kit** - Modern drag and drop toolkit for React
-- **📊 Recharts** - Redefined chart library built with React and D3
-- **🖼️ Sharp** - High performance image processing
+## How to Use
 
-### 🌍 Internationalization & Utilities
-- **🌍 Next Intl** - Internationalization library for Next.js
-- **📅 Date-fns** - Modern JavaScript date utility library
-- **🪝 ReactUse** - Collection of essential React hooks for modern development
+### 1. **Join a Room**
+   - Enter your username
+   - Specify a room ID (or use the default "room-1")
+   - Click "Join Room"
 
-## 🎯 Why This Scaffold?
+### 2. **Select Media**
+   - Click "Media Library" to browse available content
+   - Use the search bar to find specific movies/shows
+   - Add YouTube videos by pasting URLs
+   - Click "Select" to choose media for the room
 
-- **🏎️ Fast Development** - Pre-configured tooling and best practices
-- **🎨 Beautiful UI** - Complete shadcn/ui component library with advanced interactions
-- **🔒 Type Safety** - Full TypeScript configuration with Zod validation
-- **📱 Responsive** - Mobile-first design principles with smooth animations
-- **🗄️ Database Ready** - Prisma ORM configured for rapid backend development
-- **🔐 Auth Included** - NextAuth.js for secure authentication flows
-- **📊 Data Visualization** - Charts, tables, and drag-and-drop functionality
-- **🌍 i18n Ready** - Multi-language support with Next Intl
-- **🚀 Production Ready** - Optimized build and deployment settings
-- **🤖 AI-Friendly** - Structured codebase perfect for AI assistance
+### 3. **Watch Together**
+   - Use the play/pause button to control video playback
+   - Drag the progress bar to seek to specific times
+   - All actions are synchronized with other users in the room
+   - Media changes are instantly reflected for all participants
 
-## 🚀 Quick Start
+### 4. **Chat While Watching**
+   - Type messages in the chat input
+   - Press Enter or click Send to post
+   - See real-time messages from other participants
 
-```bash
-# Install dependencies
-npm install
+### 5. **View Participants**
+   - Check the participant list to see who's in the room
+   - User count updates in real-time
 
-# Start development server
-npm run dev
+## Media Library Content
 
-# Build for production
-npm run build
+The platform includes a variety of sample content:
 
-# Start production server
-npm start
+### **Movies & Shows**
+- **Big Buck Bunny** (2008) - Animated short film
+- **Elephants Dream** (2006) - Surreal animation
+- **Sintel** (2010) - Fantasy animation
+- **Tears of Steel** (2012) - Science fiction
+- **For Bigger Blazes/Escapes** (2010) - Short commercials
+- **We Are Going On Bullrun** (2010) - Documentary
+
+### **Categories**
+- Animation
+- Sci-Fi
+- Documentary
+- Commercial
+- YouTube (user-added content)
+
+### **YouTube Support**
+- Paste any YouTube URL (youtube.com, youtu.be)
+- Automatic video ID extraction
+- Thumbnail preview
+- Full playback synchronization
+
+## YouTube URL Formats Supported
+
+- `https://www.youtube.com/watch?v=VIDEO_ID`
+- `https://youtu.be/VIDEO_ID`
+- `https://www.youtube.com/embed/VIDEO_ID`
+- Any YouTube URL with video parameters
+
+## Technical Implementation
+
+### Frontend
+- **Next.js 15** with App Router
+- **TypeScript** for type safety
+- **Tailwind CSS** for styling
+- **shadcn/ui** component library
+- **Socket.IO Client** for real-time communication
+- **YouTube IFrame API** for YouTube integration
+
+### Backend
+- **Socket.IO** for WebSocket connections
+- **In-memory room management** for session persistence
+- **Real-time event broadcasting** for synchronization
+- **Media state management** across users
+
+### Key Features
+- **Video Synchronization**: When any user controls the video (play/pause/seek), it broadcasts to all users in the room
+- **Media Synchronization**: When media is changed, all users see the new content immediately
+- **Chat System**: Messages are instantly delivered to all participants
+- **Room Management**: Users can join different rooms, each with isolated state
+- **User Presence**: Real-time tracking of who's online in each room
+- **Multi-Source Support**: Handles both direct video files and YouTube embeds
+
+## Room Events
+
+### Client → Server
+- `join-room`: Join a watch party room
+- `send-message`: Send a chat message
+- `video-control`: Control video playback (play/pause/seek)
+- `media-change`: Change the current media for the room
+
+### Server → Client
+- `message`: Receive chat messages
+- `video-sync`: Sync video state across users
+- `media-change`: Notify about media changes
+- `users-update`: Update participant list
+- `room-messages`: Initial chat history when joining
+
+## Media Management
+
+### Media Item Structure
+```typescript
+interface MediaItem {
+  id: string
+  title: string
+  description: string
+  thumbnail: string
+  duration: number
+  type: 'movie' | 'show' | 'youtube'
+  source: string
+  category?: string
+  year?: number
+  rating?: string
+}
 ```
 
-Open [http://localhost:3000](http://localhost:3000) to see your application running.
+### Adding Custom Media
+- Add items to `sampleMediaLibrary` in `src/lib/media-library.ts`
+- Use YouTube URL input for dynamic content
+- Media changes are synchronized across all room participants
 
-## 🤖 Powered by Z.ai
+## Future Enhancements
 
-This scaffold is optimized for use with [Z.ai](https://chat.z.ai) - your AI assistant for:
-
-- **💻 Code Generation** - Generate components, pages, and features instantly
-- **🎨 UI Development** - Create beautiful interfaces with AI assistance  
-- **🔧 Bug Fixing** - Identify and resolve issues with intelligent suggestions
-- **📝 Documentation** - Auto-generate comprehensive documentation
-- **🚀 Optimization** - Performance improvements and best practices
-
-Ready to build something amazing? Start chatting with Z.ai at [chat.z.ai](https://chat.z.ai) and experience the future of AI-powered development!
-
-## 📁 Project Structure
-
-```
-src/
-├── app/                 # Next.js App Router pages
-├── components/          # Reusable React components
-│   └── ui/             # shadcn/ui components
-├── hooks/              # Custom React hooks
-└── lib/                # Utility functions and configurations
-```
-
-## 🎨 Available Features & Components
-
-This scaffold includes a comprehensive set of modern web development tools:
-
-### 🧩 UI Components (shadcn/ui)
-- **Layout**: Card, Separator, Aspect Ratio, Resizable Panels
-- **Forms**: Input, Textarea, Select, Checkbox, Radio Group, Switch
-- **Feedback**: Alert, Toast (Sonner), Progress, Skeleton
-- **Navigation**: Breadcrumb, Menubar, Navigation Menu, Pagination
-- **Overlay**: Dialog, Sheet, Popover, Tooltip, Hover Card
-- **Data Display**: Badge, Avatar, Calendar
-
-### 📊 Advanced Data Features
-- **Tables**: Powerful data tables with sorting, filtering, pagination (TanStack Table)
-- **Charts**: Beautiful visualizations with Recharts
-- **Forms**: Type-safe forms with React Hook Form + Zod validation
-
-### 🎨 Interactive Features
-- **Animations**: Smooth micro-interactions with Framer Motion
-- **Drag & Drop**: Modern drag-and-drop functionality with DND Kit
-- **Theme Switching**: Built-in dark/light mode support
-
-### 🔐 Backend Integration
-- **Authentication**: Ready-to-use auth flows with NextAuth.js
-- **Database**: Type-safe database operations with Prisma
-- **API Client**: HTTP requests with Axios + TanStack Query
-- **State Management**: Simple and scalable with Zustand
-
-### 🌍 Production Features
-- **Internationalization**: Multi-language support with Next Intl
-- **Image Optimization**: Automatic image processing with Sharp
-- **Type Safety**: End-to-end TypeScript with Zod validation
-- **Essential Hooks**: 100+ useful React hooks with ReactUse for common patterns
-
-## 🤝 Get Started with Z.ai
-
-1. **Clone this scaffold** to jumpstart your project
-2. **Visit [chat.z.ai](https://chat.z.ai)** to access your AI coding assistant
-3. **Start building** with intelligent code generation and assistance
-4. **Deploy with confidence** using the production-ready setup
-
----
-
-Built with ❤️ for the developer community. Supercharged by [Z.ai](https://chat.z.ai) 🚀
+- User authentication and profiles
+- Video upload and hosting
+- Multiple video sources (Vimeo, Dailymotion, etc.)
+- Room moderation tools
+- Persistent chat history
+- Video quality controls
+- Screen sharing capabilities
+- Voice chat integration
+- Watchlist and favorites
+- Media recommendations
+- Watch statistics and analytics
